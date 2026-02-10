@@ -4,32 +4,46 @@
 
 The backend is a Go server that receives user input from the web interface and generates ASCII art based on selected banner styles. It exposes HTTP endpoints for interaction and ensures safe handling of user requests, proper error responses, and template rendering.
 
-## Authors
-
-* Charity Ochieng
-* Booker Ochieng
-* Harry Kikaya
 
 ## Usage: How to Run
 
-1. **Install Go (version 1.20+)** if not already installed.
-2. **Clone the repository**:
+# Steps
 
-   ```bash
-   git clone <repository-url>
-   cd <project-root>
-   ```
-3. **Run the server**:
+## 1.Build image
+```bash
+docker build -t ascii-art-web:1.0 .
+```
 
-   ```bash
-   go run .
-   ```
-4. **Open the web interface** in your browser at:
+## 2.Run the image (while exposing it at port 8080)
+```bash
+docker run -p 8080:8080 ascii-art-web:1.0
+```
 
-   ```
-   http://localhost:8080/
-   ```
-5. **Generate ASCII art** by entering text and selecting a banner style, then submitting the form.
+# Miscellaneous
+## List out all images
+```bash
+docker images
+```
+
+## List out all containers
+```bash
+docker ps -a
+```
+
+## Deleting an image
+```bash 
+docker rmi <image-id>
+```
+
+## Deleting a container
+```bash 
+docker rm <container-id>
+```
+
+## Delete all stopped containers
+```bash
+docker container prune
+```
 
 ## Implementation Details: Backend Algorithm
 
